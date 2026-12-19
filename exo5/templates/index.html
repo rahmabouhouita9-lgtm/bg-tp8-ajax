@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Persons (SPA)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div id="table_container">
+
+    <!-- Formulaire d'ajout : plus de <form>, tout passe par AJAX -->
+    <div id="form_container">
+        <div class="form_group"><label class="form_label">Nom:</label>
+            <input type="text" id="form_nom" class="form_field" name="valNom"/></div>
+        <div class="form_group"><label class="form_label">Prenom:</label>
+            <input type="text" id="form_prenom" class="form_field" name="valPrenom"/></div>
+        <div class="form_group"><label class="form_label">Points:</label>
+            <input type="number" id="form_points" class="form_field" name="valPoints"/></div>
+        <!-- Slide 71 : onclick appelle une fonction définie dans script.js -->
+        <button class="btn-add" onclick="doNewData()">Ajouter</button>
+        <button class="btn-actualiser" onclick="actualiser()">Actualiser</button>
+    </div>
+
+    <!-- Tableau : son corps est rempli en JavaScript -->
+    <table border="1">
+        <tr>
+            <th class="col_number">N°</th>
+            <th class="col_text">Nom</th>
+            <th class="col_text">Prénom</th>
+            <th class="col_number">Points</th>
+            <th class="col_chkbox">Select</th>
+        </tr>
+    </table>
+
+    <!-- Résumé -->
+    <div id="summary">
+        <p id="p1">0 ligne(s)</p>
+        <p id="p3">Totale point(s)= 0</p>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
